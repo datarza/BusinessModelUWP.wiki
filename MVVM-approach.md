@@ -112,3 +112,9 @@ namespace ExamplesWithoutBusinessModels
   }
 }
 ```
+The key features are:
+* In XAML code of View should be defined controls that will be bind to the public properties of ViewModel
+* In code-behind of View should be realized logic for creating the ViewModel and linked it to the View by DataContext property
+* In ViewModel should be realized logic for extracting data and storing this data into the public properties
+
+Also, the ViewModel can implement the commands that can be executed from View.
