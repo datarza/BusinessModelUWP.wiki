@@ -1,7 +1,8 @@
 With the classical approach the UWP application encapsulates visualization logic and business logic in the same place, as well as SQL queries or queries to the services. Developer has to create a page and code that is serving this page (code-behind). This approach is perfect for implementing the simple requirements and the simple business logic.
 
-Let's implement the UWP page with code-behind that extracts departments and related employees from [database model](/CanadianBeaver/BusinessModelUWP/wiki/Simple-Model-for-examples) and visualizes these rows. The XAML:
+Let's implement the UWP page with code-behind that extracts departments and related employees from [database model](/CanadianBeaver/BusinessModelUWP/wiki/Simple-Model-for-examples) and visualizes these rows. 
 
+The XAML of Page:
 ```HTML
 <Page x:Class="ExamplesWithoutBusinessModels.DefaultPage"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -30,7 +31,7 @@ Let's implement the UWP page with code-behind that extracts departments and rela
   </ListView>
 </Page>
 ```
-The code-behind:
+The code-behind of Page:
 ```cs
 using System.Linq;
 using Database;
