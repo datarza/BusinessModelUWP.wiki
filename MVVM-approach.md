@@ -1,7 +1,8 @@
 With the MVVM approach the UWP application encapsulates visualization logic and business logic separately. Developer has to create a page just for visualization the data. The SQL queries or queries to the services should be implemented in ViewModel class. This approach uses Two-Way Databinding and Commands for communicating between Views and ViewModels.
 
-Let's implement the UWP page (View) and related class (ModelView) that extracts departments and related employees from [database model](/CanadianBeaver/BusinessModelUWP/wiki/Simple-Model-for-examples) and visualizes these rows. The Page:
+Let's implement the UWP page (View) and related class (ModelView) that extracts departments and related employees from [database model](/CanadianBeaver/BusinessModelUWP/wiki/Simple-Model-for-examples) and visualizes these rows. 
 
+The XAML of Page:
 ```HTML
 <Page x:Class="ExamplesWithoutBusinessModels.MvvmView"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -30,7 +31,7 @@ Let's implement the UWP page (View) and related class (ModelView) that extracts 
   </ListView>
 </Page>
 ```
-The code-behind of page:
+The code-behind of Page:
 ```cs
 using Windows.UI.Xaml.Controls;
 
@@ -46,7 +47,7 @@ namespace ExamplesWithoutBusinessModels
   }
 }
 ```
-And the ViewModel:
+The related ViewModel of Page:
 ```cs
 using System;
 using System.Collections.ObjectModel;
