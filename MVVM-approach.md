@@ -1,6 +1,6 @@
-With the MVVM approach the UWP application encapsulates visualization logic and business logic separately. Developer has to create a page just for visualization the data. The SQL queries or queries to the services should be implemented in ViewModel class. This approach uses Two-Way Databinding and Commands for communicating between Views and ViewModels.
+With the MVVM approach the UWP application encapsulates visualization logic and business logic separately. Developer has to create a page (that is View) just for visualization the data. The SQL queries or queries to the services must be implemented in the separated class (that is ViewModel), where results of these queries should be stored in public properties. This approach uses Two-Way Databinding and Commands for communicating between Views and ViewModels. In many cases, the ViewModel implements the INotifyPropertyChanged interface to notify the View about changing in the properties.
 
-Let's implement the UWP page (View) and related class (ModelView) that extracts departments and related employees from [database model](/CanadianBeaver/BusinessModelUWP/wiki/Simple-Model-for-examples) and visualizes these rows. 
+Let's implement the simple UWP page (View) and related class (ModelView) that extracts departments and related employees from [database model](/CanadianBeaver/BusinessModelUWP/wiki/Simple-Model-for-examples) and visualizes these rows. 
 
 The XAML of Page:
 ```HTML
@@ -47,7 +47,7 @@ namespace ExamplesWithoutBusinessModels
   }
 }
 ```
-The related ViewModel of Page:
+The related ViewModel:
 ```cs
 using System;
 using System.Collections.ObjectModel;
@@ -67,7 +67,6 @@ namespace ExamplesWithoutBusinessModels
       public string DisplayName { get; set; }
       public int FemaleEmployees { get; set; }
       public int MaleEmployees { get; set; }
-      public int TotalEmployees { get => this.FemaleEmployees + this.MaleEmployees; }
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
@@ -88,7 +87,7 @@ namespace ExamplesWithoutBusinessModels
         if (value != this.departments)
         {
           this.departments = value;
-          this.NotifyPropertyChanged(); // nameof(this.Departments)
+          this.NotifyPropertyChanged(); 
         }
       }
     }
